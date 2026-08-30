@@ -9,7 +9,10 @@ This repository contains an implementation of Population Based Training (PBT) us
 
 ## Setup
 
-1. **Install Dependencies**: Ensure you have Python installed along with Ray, PyTorch, and any required libraries (e.g., `transformers` for BERT).
+1. **Install Dependencies**: Ensure you have Python installed, then install the required packages using the `requirements.txt` file:
+   ```bash
+   pip install -r requirements.txt
+   ```
 2. **Ray Cluster**: Start your Ray cluster. Note the IP address of your head node.
 3. **Configuration**: 
    Before running the code, you **must** update the `head_node_ip` in the configuration files to point to your Ray head node. We have replaced the sensitive IPs with `YOUR_HEAD_NODE_IP`.
@@ -44,4 +47,7 @@ You can customize the training behavior in the `config.toml` file:
 
 ## Note on Ignored Files
 Logs (`*.log`, `*.err`), cache files, and sensitive result JSONs (`res.json`) are ignored by Git to keep the repository clean and secure.
-# Ray_PBT
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
