@@ -1,0 +1,39 @@
+[general]
+# 改為 bert-base
+model_type = "mobilebert"
+hyper_num = 40
+
+# ⚠️ 注意：因為 BERT-base 比 MobileBERT 大很多，這裡把選項調小避免 OOM
+batch_size_options = [16, 32, 64, 128]  # 調整為較小的 batch size 選項
+
+stop_iterations = 1000
+stop_acc = 1.0
+interval_check = 50
+interval_report = 50
+head_node_ip = "YOUR_HEAD_NODE_IP"
+dataset_path = "~/Documents/workspace/tune_population_based/data"
+log_path = "LoRA_PBT_logs"
+
+
+
+[lora]
+lora_switch = true  # 設為 true 啟動 PBT 動態切換，設為 false 則「全程強制使用 LoRA」做為 Baseline
+r = 8 # NLP 的 rank 可以稍微給高一點
+r_options = [4, 8, 16, 32]
+alpha = 16
+dropout = 0.1
+iteration_lag = 100 # 當落後領先者 100 個 Iteration 時開啟 LoRA
+acc_threshold_ratio = 0.9 # 稍微提高門檻，讓 LoRA 更容易觸發追趕
+
+
+
+[scheduler]
+late_stage_threshold = 0.3
+lag_ratio_threshold = 0.2
+consecutive_run_limit = 4
+lora_disable_threshold = 0.88  # SST-2 很簡單，門檻設在 88% 再關閉 LoRA 讓主模型微調收尾
+accelerate_threshold = 0.8  # 新增加速門檻參數，當準確率達到這個值且領先比達標時，加速升級
+
+[pbt]
+mutation_rate = 0.2
+quantile_fraction = 0.25

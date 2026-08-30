@@ -1,0 +1,36 @@
+# LoRA PBT Configuration
+
+[general]
+# model_type = "resnet-18"
+model_type = "resnet-50"
+hyper_num = 40
+# 在這裡新增 batch_size_options 陣列
+# batch_size_options = [32, 64, 128, 256, 512] # batch size options for resnet-18
+batch_size_options = [32, 64, 128] # batch size options for resnet-50
+stop_epochs = 50
+stop_acc = 1.0
+interval_check = 2
+interval_report = 50
+head_node_ip = "YOUR_HEAD_NODE_IP"
+dataset_path = "~/Documents/workspace/tune_population_based/data"
+log_path = "LoRA_PBT_logs"
+
+[lora]
+lora_switch = true  # 設為 true 啟動 PBT 動態切換，設為 false 則「全程強制使用 LoRA」做為 Baseline
+r = 8
+alpha = 16
+dropout = 0.1
+epoch_lag = 5
+acc_threshold_ratio = 0.8
+
+[scheduler]
+late_stage_threshold = 0.8
+lag_ratio_threshold = 0.5
+consecutive_run_limit = 4
+lora_disable_threshold = 0.9  # 新增：準確率超過 60% 就強制關閉 LoRA，釋放全參數潛力
+accelerate_threshold = 0.9  # 新增加速門檻參數，當準確率達到這個值且領先比達標時，加速升級
+
+
+[pbt]
+mutation_rate = 0.2 # mul by 0.8 or 1.2
+quantile_fraction = 0.25

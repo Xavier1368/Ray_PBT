@@ -1,0 +1,19 @@
+# Logs
+log/
+LoRA_PBT_logs/
+*.log
+*.err
+*.out
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore IP output json
+res.json
+
+# Environment
+.env
+venv/
+env/
