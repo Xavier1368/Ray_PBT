@@ -45,6 +45,24 @@ You can customize the training behavior in the `config.toml` file:
 - **`[scheduler]`**: Thresholds for early stopping, lag ratios, and accelerating conditions.
 - **`[pbt]`**: Population Based Training specific settings like `mutation_rate`.
 
+## Resource Allocation (`res.json`)
+
+To define specific cluster resource allocations, you can optionally create a `res.json` file in the directory where you run `main.py` (e.g., `Resnet/res.json` or `Bert/res.json`). If this file is not found, the script will default to an empty allocation (`{"CPU": {}, "GPU": {}}`).
+
+Example `res.json` structure:
+```json
+{
+  "CPU": {
+    "192.168.1.10": 4,
+    "192.168.1.11": 8
+  },
+  "GPU": {
+    "192.168.1.10": 1,
+    "192.168.1.11": 2
+  }
+}
+```
+
 ## Note on Ignored Files
 Logs (`*.log`, `*.err`), cache files, and sensitive result JSONs (`res.json`) are ignored by Git to keep the repository clean and secure.
 
